@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maxine Arquitectos · Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#f7f7f7;
+  --text:#1f1f1f;
+  --muted:#7a7a7a;
+  --line:#e6e6e6;
+  --radius:6px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+
+section{
+  max-width:1400px;
+  margin:0 auto;
+  padding:7rem 2.5rem;
+}
+
+/* HOME */
+#home{
+  text-align:center;
+  padding-top:5rem;
+}
+
+.logo{
+  width:130px;
+  margin:0 auto 2.5rem;
+  display:block;
+  opacity:.95;
+}
+
+#home h1{
+  font-family:'Playfair Display',serif;
+  font-size:3.4rem;
+  font-weight:400;
+  margin-bottom:1rem;
+}
+
+#home p{
+  max-width:760px;
+  margin:0 auto 5rem;
+  color:var(--muted);
+  font-size:1.05rem;
+}
+
+/* GRID */
+.projects-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2.5rem;
+}
+
+/* CARD */
+.project-card{
+  display:block;
+  text-decoration:none;
+  color:inherit;
+  background:white;
+  border-radius:var(--radius);
+  overflow:hidden;
+  border:1px solid var(--line);
+  transition:transform .4s ease, box-shadow .4s ease;
+}
+
+.project-card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 30px 60px rgba(0,0,0,.08);
+}
+
+.project-card img{
+  width:100%;
+  height:280px;
+  object-fit:cover;
+}
+
+.project-card .info{
+  padding:1.8rem 1.8rem 2.2rem;
+  text-align:left;
+}
+
+.project-card h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.6rem;
+  margin-bottom:.4rem;
+}
+
+.project-card .role{
+  font-size:.8rem;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  color:#999;
+  margin-bottom:.8rem;
+}
+
+.project-card .concept{
+  font-size:.9rem;
+  color:#666;
+  max-width:90%;
+}
+
+/* PROJECT */
+.project{
+  padding-top:5rem;
+  margin-top:6rem;
+  scroll-margin-top:100px;
+}
+
+.project-header{
+  max-width:900px;
+  margin-bottom:6rem;
+}
+
+.project-header h2{
+  font-family:'Playfair Display',serif;
+  font-size:3rem;
+  font-weight:400;
+  margin-bottom:.8rem;
+}
+
+.project-header .role{
+  font-size:.85rem;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  color:#999;
+  margin-bottom:1.2rem;
+}
+
+.project-header p{
+  max-width:640px;
+  font-size:1.1rem;
+  color:#666;
+}
+
+/* BLOCKS */
+.block{
+  max-width:1200px;
+}
+
+.block + .block{
+  margin-top:8rem;
+}
+
+.block h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.4rem;
+  font-weight:400;
+  margin-bottom:1.6rem;
+}
+
+.block p{
+  max-width:800px;
+  font-size:.95rem;
+  color:#555;
+}
+
+.block img{
+  width:100%;
+  max-height:75vh;
+  object-fit:contain;
+  border-radius:var(--radius);
+  border:1px solid var(--line);
+}
+
+/* VIDEO */
+.video{
+  position:relative;
+  padding-bottom:56.25%;
+  height:0;
+  border-radius:var(--radius);
+  overflow:hidden;
+  border:1px solid var(--line);
+}
+
+.video iframe{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+}
+
+/* TESTIMONIAL */
+.testimonial{
+  margin-top:8rem;
+  padding:3.5rem;
+  background:white;
+  border-radius:var(--radius);
+  max-width:900px;
+  font-style:italic;
+  font-size:1.05rem;
+  color:#444;
+  border-left:4px solid;
+}
+
+#camila .testimonial{border-color:#d4a574}
+#david .testimonial{border-color:#666}
+#layla .testimonial{border-color:#7ba883}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:4rem 2rem;
+  font-size:.85rem;
+  color:#888;
+}
+
+/* RESPONSIVE */
+@media(max-width:1000px){
+  .projects-grid{grid-template-columns:1fr}
+  section{padding:5rem 1.8rem}
+  #home h1{font-size:2.6rem}
+  .project-header h2{font-size:2.4rem}
+}
+</style>
+</head>
+
+<body>
+
+<section id="home">
+<img src="assets/logo-maxine.png" class="logo" alt="Maxine Arquitectos">
+
+<h1>Maxine Arquitectos</h1>
+<p>Arquitectura e interiorismo editorial. Espacios pensados para operar, habitar y permanecer.</p>
+
+<div class="projects-grid">
+<a href="#camila" class="project-card">
+<img src="assets/camila/hero.jpg" loading="lazy">
+<div class="info">
+<h3>Camila</h3>
+<p class="role">Oficina Editorial</p>
+<p class="concept">Minimalismo, fuerza material y silencio visual.</p>
+</div>
+</a>
+
+<a href="#david" class="project-card">
+<img src="assets/david/hero.jpg" loading="lazy">
+<div class="info">
+<h3>David</h3>
+<p class="role">Centro de Comando</p>
+<p class="concept">Ergonomía, control y foco absoluto.</p>
+</div>
+</a>
+
+<a href="#layla" class="project-card">
+<img src="assets/layla/hero.jpg" loading="lazy">
+<div class="info">
+<h3>Layla</h3>
+<p class="role">Shala</p>
+<p class="concept">Refugio, contención y conexión.</p>
+</div>
+</a>
+</div>
+</section>
+
+<!-- PROYECTOS -->
+
+<section id="camila" class="project">
+<div class="project-header">
+<h2>Camila</h2>
+<p class="role">Directora de Arte</p>
+<p>El minimalismo se utiliza como herramienta de enfoque, mientras que la materialidad estructural introduce una presencia silenciosa que ordena la experiencia diaria.</p>
+</div>
+
+<div class="block"><h3>Concepto</h3><p>Minimalismo como estructura operativa y brutalismo como soporte emocional.</p></div>
+<div class="block"><h3>Moodboard</h3><img src="assets/camila/moodboard.jpg" loading="lazy"></div>
+<div class="block"><h3>Renders</h3><img src="assets/camila/render1.jpg" loading="lazy"></div>
+<div class="block"><h3>Plantas</h3><img src="assets/camila/plantas.jpg" loading="lazy"></div>
+<div class="block"><h3>Secciones</h3><img src="assets/camila/secciones.jpg" loading="lazy"></div>
+
+<div class="block">
+<h3>Recorrido</h3>
+<div class="video"><iframe src="https://www.youtube.com/embed/0C3csMzZ3iI" allowfullscreen></iframe></div>
+</div>
+
+<div class="testimonial">“Me representa, me calma y no me cansa.” — Camila</div>
+</section>
+
+<section id="david" class="project">
+<div class="project-header">
+<h2>David</h2>
+<p class="role">Director Regional</p>
+<p>Un espacio diseñado para operar con precisión, sin ruido ni distracción.</p>
+</div>
+
+<div class="block"><h3>Concepto</h3><p>Control total a través de decisiones silenciosas.</p></div>
+<div class="block"><h3>Moodboard</h3><img src="assets/david/moodboard.jpg" loading="lazy"></div>
+<div class="block"><h3>Renders</h3><img src="assets/david/render1.jpg" loading="lazy"></div>
+<div class="block"><h3>Plantas</h3><img src="assets/david/plantas.jpg" loading="lazy"></div>
+<div class="block"><h3>Secciones</h3><img src="assets/david/secciones.jpg" loading="lazy"></div>
+
+<div class="block">
+<h3>Recorrido</h3>
+<div class="video"><iframe src="https://www.youtube.com/embed/X-8q-4TUqnI" allowfullscreen></iframe></div>
+</div>
+
+<div class="testimonial">“El espacio trabaja por mí.” — David</div>
+</section>
+
+<section id="layla" class="project">
+<div class="project-header">
+<h2>Layla</h2>
+<p class="role">Coach Holística</p>
+<p>Un refugio que prioriza la contención antes que la forma.</p>
+</div>
+
+<div class="block"><h3>Concepto</h3><p>Conexión sin exposición.</p></div>
+<div class="block"><h3>Moodboard</h3><img src="assets/layla/moodboard.jpg" loading="lazy"></div>
+<div class="block"><h3>Renders</h3><img src="assets/layla/render1.jpg" loading="lazy"></div>
+<div class="block"><h3>Plantas</h3><img src="assets/layla/plantas.jpg" loading="lazy"></div>
+<div class="block"><h3>Secciones</h3><img src="assets/layla/secciones.jpg" loading="lazy"></div>
+
+<div class="block">
+<h3>Recorrido</h3>
+<div class="video"><iframe src="https://www.youtube.com/embed/dvT-b7lLfbk" allowfullscreen></iframe></div>
+</div>
+
+<div class="testimonial">“Busco un lugar que me contenga.” — Layla</div>
+</section>
+
+<footer>
+<p>© Maxine Arquitectos — Arquitectura editorial y espacios de trabajo.</p>
+</footer>
+
+</body>
+</html>
