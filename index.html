@@ -13,21 +13,29 @@
   /* ===== HOME HEADER ===== */
   .home-header-container {
     display: flex;
+    flex-direction: column; /* ahora banner arriba, logo/titulo abajo */
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     max-width: 1300px;
     margin: 40px auto 20px auto;
     padding: 0 20px;
     gap: 20px;
   }
+  .home-banner {
+    width: 100%;
+    max-width: 1200px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    opacity: 0.8;
+  }
   .home-logo {
     width: 150px;
-    flex-shrink: 0;
+    margin-top: 20px;
   }
   .home-title-subtitle {
-    flex: 1;
-    margin-left: 20px;
-    min-width: 0;
+    text-align: center;
+    margin-top: 10px;
   }
   .home-title-subtitle h1 {
     font-family: 'Playfair Display', serif;
@@ -40,16 +48,6 @@
     font-size: 1.5rem;
     color: #34495e;
     word-wrap: break-word;
-  }
-
-  /* ===== BANNER ===== */
-  .home-banner {
-    width: 60%;  /* más ancho */
-    height: 220px;
-    object-fit: cover;
-    border-radius: 12px;
-    opacity: 0.8;
-    flex-shrink: 0;
   }
 
   /* ===== CLIENTES ===== */
@@ -133,18 +131,19 @@
   footer a:hover { color: #1f4e5f; }
 
   @media (max-width: 1024px){
-    .home-header-container { flex-direction: column; align-items: center; }
-    .home-banner { width: 80%; margin-top: 20px; }
-    .home-title-subtitle { margin-left: 0; text-align: center; }
+    .home-banner { width: 90%; }
+    .home-logo { width: 140px; }
+    .home-title-subtitle h1 { font-size: 2.4rem; }
+    .home-title-subtitle .subtitle { font-size: 1.3rem; }
   }
 
   @media (max-width: 768px){
-    .home-title-subtitle h1 { font-size: 2.2rem; }
-    .home-title-subtitle .subtitle { font-size: 1.2rem; }
+    .home-banner { width: 95%; height: 150px; }
+    .home-logo { width: 120px; }
+    .home-title-subtitle h1 { font-size: 2rem; }
+    .home-title-subtitle .subtitle { font-size: 1.1rem; }
     .client-card { flex: 0 0 220px; }
     .client-card img { max-width: 220px; }
-    .home-banner { width: 90%; height: 150px; }
-    .home-header-container { margin: 20px auto; }
   }
 </style>
 </head>
@@ -156,14 +155,16 @@
 <!-- HOME -->
 <section id="home">
 
-  <!-- HEADER LOGO + BANNER -->
+  <!-- BANNER -->
+  <img src="home-banner.png" alt="Banner Maxine Arquitectos" class="home-banner">
+
+  <!-- LOGO Y TITULO -->
   <div class="home-header-container">
     <img src="logo-maxine.png" alt="Maxine Arquitectos" class="home-logo">
     <div class="home-title-subtitle">
       <h1>Maxine Arquitectos</h1>
       <p class="subtitle">Diseño de interiores. Espacios pensados desde la función, la operatividad y el bienestar.</p>
     </div>
-    <img src="home-banner.png" alt="Banner Maxine Arquitectos" class="home-banner">
   </div>
 
   <!-- CLIENTES -->
@@ -199,8 +200,8 @@
   </div>
 </section>
 
-<!-- PROYECTOS (Sin cambios) -->
-<!-- ... aquí irían las secciones de Camila, David, Layla ... -->
+<!-- PROYECTOS -->
+<!-- Aquí irían las secciones de Camila, David, Layla -->
 
 <script>
   function scrollToProject(id) {
