@@ -7,10 +7,15 @@
 
 <style>
 /* ===== RESET ===== */
-* { margin: 0; padding: 0; box-sizing: border-box; }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 body {
   font-family: 'Lato', sans-serif;
-  background: #fff;
+  background: #ffffff;
   color: #2c3e50;
   line-height: 1.6;
 }
@@ -24,7 +29,7 @@ body {
 /* LOGO */
 .logo {
   width: 140px;
-  margin: 0 auto 10px;
+  margin: 0 auto 8px;
   display: block;
 }
 
@@ -32,42 +37,43 @@ body {
 h1 {
   font-family: 'Playfair Display', serif;
   font-size: 2.8rem;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .subtitle {
   max-width: 650px;
-  margin: 0 auto 30px;
+  margin: 0 auto 25px;
   font-size: 1.2rem;
 }
 
-/* ===== BANNER ===== */
+/* ===== BANNER (1/3 DEL HOME) ===== */
 .banner {
+  max-width: 900px;      /* ancho del home */
+  margin: 0 auto 30px;
   display: flex;
   justify-content: center;
-  margin: 30px 0 20px;
 }
 
 .banner img {
-  width: 30vw;        /* ~1/3 visual */
-  max-width: 420px;
-  min-width: 260px;
-  border-radius: 20px;
+  width: 33%;            /* SOLO 1/3 */
+  min-width: 260px;      /* no se achica de más */
+  max-width: 320px;      /* no se agranda */
+  height: auto;
+  border-radius: 18px;
 }
 
 /* ===== CLIENTES ===== */
 .clients-grid {
   display: flex;
   justify-content: center;
-  gap: 25px;
+  gap: 24px;
   flex-wrap: wrap;
-  margin-top: 30px;
+  margin-top: 20px;
 }
 
 .client-card {
   cursor: pointer;
-  flex: 1 1 260px;
-  max-width: 300px;
+  width: 280px;
   transition: transform 0.3s;
 }
 
@@ -78,7 +84,7 @@ h1 {
 .client-card img {
   width: 100%;
   border-radius: 16px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .client-card h2 {
@@ -114,35 +120,35 @@ h1 {
 .description {
   max-width: 720px;
   margin: 0 auto;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
 }
 
-/* BLOQUES */
+/* ===== BLOQUES ===== */
 .project-block {
-  margin: 50px auto;
+  margin: 55px auto;
   max-width: 820px;
   text-align: center;
 }
 
 .project-block h3 {
-  font-size: 1.4rem;
-  margin-bottom: 15px;
+  font-size: 1.45rem;
+  margin-bottom: 14px;
 }
 
 .project-block p {
-  font-size: 1.1rem;
+  font-size: 1.15rem;
 }
 
 /* IMÁGENES GRANDES */
 .project-block img {
   width: 100%;
-  max-width: 700px;
-  margin: 0 auto;
+  max-width: 720px;
   display: block;
+  margin: 0 auto;
   border-radius: 18px;
 }
 
-/* ===== VIDEO ===== */
+/* ===== VIDEO CENTRADO ===== */
 .video-wrapper {
   position: relative;
   width: 100%;
@@ -163,14 +169,14 @@ h1 {
 footer {
   text-align: center;
   padding: 40px 20px;
-  font-size: 0.95rem;
   background: #f2f2f2;
+  font-size: 0.95rem;
 }
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: 768px) {
   h1 { font-size: 2.2rem; }
-  .banner img { width: 70vw; }
+  .banner img { width: 70%; }
 }
 </style>
 </head>
@@ -179,12 +185,14 @@ footer {
 
 <!-- HOME -->
 <section id="home">
-  <img src="logo.png" class="logo" alt="Maxine Arquitectos">
+  <img src="logo.png" alt="Maxine Arquitectos" class="logo">
   <h1>Maxine Arquitectos</h1>
-  <p class="subtitle">Diseño de interiores. Espacios pensados desde la función, la operatividad y el bienestar.</p>
+  <p class="subtitle">
+    Diseño de interiores. Espacios pensados desde la función, la operatividad y el bienestar.
+  </p>
 
   <div class="banner">
-    <img src="banner.png" alt="Banner proyecto">
+    <img src="banner.png" alt="Banner">
   </div>
 
   <div class="clients-grid">
@@ -208,17 +216,19 @@ footer {
   </div>
 </section>
 
-<!-- CAMILA -->
+<!-- PROYECTO CAMILA -->
 <section id="camila" class="project">
   <div class="project-header">
     <h2>Camila</h2>
     <p class="role">Oficina Editorial</p>
-    <p class="description">Un espacio que acompaña el proceso creativo sin exigir decisiones constantes.</p>
+    <p class="description">
+      Un espacio que acompaña el proceso creativo sin exigir decisiones constantes.
+    </p>
   </div>
 
   <div class="project-block">
     <h3>Concepto</h3>
-    <p>Silencio visual, calidez y orden no impuesto.</p>
+    <p>Silencio visual, orden flexible y calidez.</p>
   </div>
 
   <div class="project-block">
@@ -244,9 +254,8 @@ footer {
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
-  Alexandra de León · Maxine Arquitectos  
+  Alexandra de León · Maxine Arquitectos
 </footer>
 
 <script>
