@@ -2,12 +2,19 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Maxine Arquitectos · Portfolio</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maxine Arquitectos · Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
 
 <style>
 /* ===== RESET ===== */
-* { margin: 0; padding: 0; box-sizing: border-box; }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 body {
   font-family: 'Lato', sans-serif;
   background: #ffffff;
@@ -16,82 +23,67 @@ body {
   overflow-x: hidden;
 }
 
-/* ===== BANNER ===== */
-.banner img {
-  width: 100%;
-  display: block;
-}
-
-/* ===== BOTÓN SOBRE MI ===== */
-.about-tab {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  background: #1f4e5f;
-  color: white;
-  padding: 10px 16px;
-  border-radius: 20px;
-  cursor: pointer;
-  font-size: 0.9rem;
-  z-index: 1000;
-}
-
 /* ===== HOME ===== */
-#main-content {
-  display: block;
-}
-
 #home {
+  padding: 80px 20px;
   text-align: center;
-  padding: 40px 20px 80px;
 }
 
 .logo {
-  width: 140px;
-  margin: 20px auto 10px;
-  display: block;
+  width: 160px;
+  margin-bottom: 20px;
 }
 
 h1 {
   font-family: 'Playfair Display', serif;
   font-size: 3rem;
-  margin-bottom: 10px;
+  margin-bottom: 15px;
 }
 
 .subtitle {
   font-size: 1.2rem;
-  max-width: 680px;
+  max-width: 650px;
   margin: 0 auto 50px;
+  color: #555;
 }
 
 /* ===== CLIENTES ===== */
 .clients-grid {
   display: flex;
   justify-content: center;
-  gap: 30px;
+  gap: 24px;
   flex-wrap: wrap;
 }
 
 .client-card {
   cursor: pointer;
-  width: 300px;
+  max-width: 260px;
+  transition: transform 0.3s;
+}
+
+.client-card:hover {
+  transform: scale(1.03);
 }
 
 .client-card img {
   width: 100%;
-  border-radius: 18px;
-  margin-bottom: 12px;
+  border-radius: 16px;
+  margin-bottom: 10px;
 }
 
 .client-card h2 {
   font-family: 'Playfair Display', serif;
-  font-size: 1.6rem;
+  font-size: 1.5rem;
+}
+
+.client-card p {
+  color: #666;
 }
 
 /* ===== PROYECTOS ===== */
 .project {
-  padding: 100px 20px;
-  background: #f9f9f9;
+  padding: 90px 20px;
+  border-top: 1px solid #eee;
 }
 
 .project-header {
@@ -101,79 +93,88 @@ h1 {
 
 .project-header h2 {
   font-family: 'Playfair Display', serif;
-  font-size: 2.3rem;
+  font-size: 2.4rem;
 }
 
 .role {
   font-weight: 600;
-  margin-bottom: 10px;
+  margin: 8px 0;
 }
 
 .description {
   max-width: 700px;
   margin: 0 auto;
+  color: #555;
 }
 
+/* ===== BLOQUES ===== */
 .project-block {
-  margin-bottom: 40px;
+  margin-bottom: 50px;
   text-align: center;
 }
 
+.project-block h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+}
+
+.project-block p {
+  max-width: 600px;
+  margin: 0 auto;
+  color: #555;
+}
+
+/* ===== IMÁGENES ===== */
 .project-block img {
   width: 100%;
-  max-width: 480px;
+  max-width: 520px;
   border-radius: 16px;
-  margin-top: 20px;
+  margin-top: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
 }
 
 /* ===== VIDEO ===== */
 .video-wrapper {
   position: relative;
-  max-width: 600px;
-  margin: 20px auto;
+  width: 100%;
+  max-width: 700px;
   padding-bottom: 56.25%;
+  margin: 20px auto 0;
+  border-radius: 16px;
+  overflow: hidden;
 }
+
 .video-wrapper iframe {
   position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  border: 0;
+  border: none;
 }
 
-/* ===== SOBRE MI ===== */
-#about {
-  display: none;
-  padding: 100px 20px;
-  text-align: center;
-}
-
-#about img {
-  width: 200px;
-  border-radius: 100%;
-  margin-bottom: 20px;
-}
-
+/* ===== FOOTER ===== */
 footer {
-  text-align: center;
   padding: 40px 20px;
-  background: #f2f5f5;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #666;
+  border-top: 1px solid #eee;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  h1 { font-size: 2.3rem; }
+  .project-header h2 { font-size: 1.9rem; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="about-tab" onclick="openAbout()">Sobre mí</div>
-
-<div class="banner">
-  <img src="home-banner.png" alt="Banner">
-</div>
-
-<!-- CONTENIDO PRINCIPAL -->
-<div id="main-content">
-
+<!-- HOME -->
 <section id="home">
-  <img src="logo-maxine.png" class="logo">
+  <img src="logo-maxine.png" class="logo" alt="Maxine Arquitectos">
   <h1>Maxine Arquitectos</h1>
   <p class="subtitle">Diseño de interiores. Espacios pensados desde la función, la operatividad y el bienestar.</p>
 
@@ -181,29 +182,51 @@ footer {
     <div class="client-card" onclick="scrollToProject('camila')">
       <img src="camila-hero.png">
       <h2>Camila</h2>
+      <p>Oficina Editorial</p>
     </div>
+
     <div class="client-card" onclick="scrollToProject('david')">
       <img src="david-hero.png">
       <h2>David</h2>
+      <p>Centro de Comando</p>
     </div>
+
     <div class="client-card" onclick="scrollToProject('layla')">
       <img src="layla-hero.png">
       <h2>Layla</h2>
+      <p>Shala</p>
     </div>
   </div>
 </section>
 
 <!-- CAMILA -->
 <section id="camila" class="project">
-  <div class="project-header">
+  <header class="project-header">
     <h2>Camila</h2>
     <p class="role">Oficina Editorial</p>
-    <p class="description">Silencio visual y calidez material.</p>
+    <p class="description">Un espacio de trabajo que equilibra silencio visual y calidez.</p>
+  </header>
+
+  <div class="project-block">
+    <h3>Concepto</h3>
+    <p>Minimalismo, orden y calma visual.</p>
   </div>
-  <div class="project-block"><h3>Concepto</h3><p>Minimalismo y concentración.</p></div>
-  <div class="project-block"><h3>Moodboard</h3><img src="camila-moodboard.png"></div>
-  <div class="project-block"><h3>Plantas</h3><img src="camila-plantas.png"></div>
-  <div class="project-block"><h3>Secciones</h3><img src="camila-secciones.png"></div>
+
+  <div class="project-block">
+    <h3>Moodboard</h3>
+    <img src="camila-moodboard.png">
+  </div>
+
+  <div class="project-block">
+    <h3>Plantas</h3>
+    <img src="camila-plantas.png">
+  </div>
+
+  <div class="project-block">
+    <h3>Secciones</h3>
+    <img src="camila-secciones.png">
+  </div>
+
   <div class="project-block">
     <h3>Recorrido</h3>
     <div class="video-wrapper">
@@ -214,15 +237,22 @@ footer {
 
 <!-- DAVID -->
 <section id="david" class="project">
-  <div class="project-header">
+  <header class="project-header">
     <h2>David</h2>
     <p class="role">Centro de Comando</p>
-    <p class="description">Alto rendimiento.</p>
+    <p class="description">Diseñado para foco, control y rendimiento.</p>
+  </header>
+
+  <div class="project-block">
+    <h3>Concepto</h3>
+    <p>Ergonomía, acústica y tecnología.</p>
   </div>
-  <div class="project-block"><h3>Concepto</h3><p>Ergonomía y control.</p></div>
-  <div class="project-block"><h3>Moodboard</h3><img src="david-moodboard.png"></div>
-  <div class="project-block"><h3>Plantas</h3><img src="david-plantas.png"></div>
-  <div class="project-block"><h3>Secciones</h3><img src="david-secciones.png"></div>
+
+  <div class="project-block">
+    <h3>Moodboard</h3>
+    <img src="david-moodboard.png">
+  </div>
+
   <div class="project-block">
     <h3>Recorrido</h3>
     <div class="video-wrapper">
@@ -233,15 +263,17 @@ footer {
 
 <!-- LAYLA -->
 <section id="layla" class="project">
-  <div class="project-header">
+  <header class="project-header">
     <h2>Layla</h2>
     <p class="role">Shala</p>
-    <p class="description">Refugio espiritual.</p>
+    <p class="description">Refugio espiritual conectado con la naturaleza.</p>
+  </header>
+
+  <div class="project-block">
+    <h3>Concepto</h3>
+    <p>Protección, calma y materialidad honesta.</p>
   </div>
-  <div class="project-block"><h3>Concepto</h3><p>Naturaleza protegida.</p></div>
-  <div class="project-block"><h3>Moodboard</h3><img src="layla-moodboard.png"></div>
-  <div class="project-block"><h3>Plantas</h3><img src="layla-plantas.png"></div>
-  <div class="project-block"><h3>Secciones</h3><img src="layla-secciones.png"></div>
+
   <div class="project-block">
     <h3>Recorrido</h3>
     <div class="video-wrapper">
@@ -250,36 +282,13 @@ footer {
   </div>
 </section>
 
-</div>
-
-<!-- SOBRE MI -->
-<section id="about">
-  <img src="foto-personal.jpg">
-  <h2>Alexandra de León</h2>
-  <p>Arquitecta enfocada en diseño interior consciente y funcional.</p>
-  <br>
-  <button onclick="closeAbout()">Volver</button>
-</section>
-
 <footer>
-  Contacto: alexandradeleonr@gmail.com
+  Contacto · Alexandra de León · alexandradeleonr@gmail.com
 </footer>
 
 <script>
 function scrollToProject(id) {
   document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
-}
-
-function openAbout() {
-  document.getElementById('main-content').style.display = 'none';
-  document.getElementById('about').style.display = 'block';
-  window.scrollTo(0,0);
-}
-
-function closeAbout() {
-  document.getElementById('about').style.display = 'none';
-  document.getElementById('main-content').style.display = 'block';
-  window.scrollTo(0,0);
 }
 </script>
 
