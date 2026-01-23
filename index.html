@@ -14,7 +14,7 @@
   .banner-container {
     position: relative;
     width: 100%;
-    height: 35vh; /* altura proporcional al viewport */
+    height: 40vh; /* altura proporcional */
     overflow: hidden;
   }
   .home-banner {
@@ -45,22 +45,22 @@
   /* ===== LOGO DEBAJO DEL BANNER ===== */
   .logo-container {
     text-align: center;
-    margin: 10px 0;
+    margin: 5px 0; /* menos espacio arriba y abajo */
   }
   .home-logo {
-    width: 120px;
+    width: 100px; /* más pequeño para ocupar menos espacio */
   }
 
   /* ===== CLIENTES ===== */
   .clients-grid {
     display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
     gap: 40px;
-    overflow-x: auto; /* scroll horizontal */
-    padding: 20px;
-    margin-top: 30px;
+    padding: 20px 10px;
   }
   .client-card {
-    flex: 0 0 300px;
+    flex: 0 0 280px; /* tamaño más grande */
     padding: 15px;
     border-radius: 12px;
     text-align: center;
@@ -68,23 +68,22 @@
     cursor: pointer;
     transition: transform 0.3s, box-shadow 0.3s;
   }
-  .client-card:hover { transform: scale(1.03); }
+  .client-card:hover { transform: scale(1.03); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
   .client-card img {
     width: 100%;
-    max-width: 280px;
     border-radius: 12px;
     margin-bottom: 8px;
     object-fit: cover;
   }
   .client-card h2 {
     font-family: 'Playfair Display', serif;
-    font-size: 1.8rem;
+    font-size: 1.6rem;
     margin-bottom: 5px;
   }
   .client-card p {
     font-weight: 500;
     color: #34495e;
-    font-size: 1.2rem;
+    font-size: 1.1rem;
   }
 
   /* ===== SOBRE MI PESTAÑA ===== */
@@ -99,12 +98,17 @@
     cursor: pointer;
     font-weight: 600;
     z-index: 1000;
-    transition: background 0.3s;
     text-decoration: none;
+    transition: background 0.3s;
   }
   .about-tab:hover { background: #2a6f6b; }
 
   /* ===== SOBRE MI ===== */
+  #about-section {
+    display: none;
+    text-align: center;
+    padding: 100px 20px;
+  }
   #about-section img { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; margin-bottom: 20px; }
   #about-section h1 { font-family:'Playfair Display', serif; font-size: 2.8rem; color:#1f4e5f; margin-bottom: 15px; }
   #about-section p { font-size: 1.1rem; margin-bottom: 8px; }
@@ -118,16 +122,14 @@
   @media (max-width: 1024px){
     .banner-text h1 { font-size: 2.5rem; }
     .banner-text p { font-size: 1.2rem; }
-    .client-card { flex: 0 0 250px; }
-    .client-card img { max-width: 230px; }
+    .client-card { flex: 0 0 230px; }
   }
 
   @media (max-width: 768px){
     .banner-container { height: 25vh; }
     .banner-text h1 { font-size: 2rem; }
     .banner-text p { font-size: 1rem; }
-    .client-card { flex: 0 0 200px; }
-    .client-card img { max-width: 180px; }
+    .client-card { flex: 0 0 180px; }
   }
 </style>
 </head>
@@ -174,16 +176,14 @@
 
 </section>
 
-<!-- SOBRE MÍ (OCULTO POR DEFECTO) -->
-<section id="about-section" style="display:none;">
+<!-- SOBRE MÍ -->
+<section id="about-section">
   <a href="#" class="about-tab" onclick="closeAbout()" style="top:20px; left:20px; right:auto;">Inicio</a>
-  <div style="max-width:700px; margin:100px auto; text-align:center; padding:0 20px;">
-    <img src="foto-personal.jpg" alt="Alexandra de León">
-    <h1>Alexandra de León</h1>
-    <p>Hola, soy estudiante de Arquitectura de 21 años, nacida en Panamá.</p>
-    <p>Me apasiona el diseño de interiores que conecta funcionalidad, estética y bienestar.</p>
-    <p>Contacto: +507 66825308 | Email: <a href="mailto:alexandradeleonr@gmail.com">alexandradeleonr@gmail.com</a></p>
-  </div>
+  <img src="foto-personal.jpg" alt="Alexandra de León">
+  <h1>Alexandra de León</h1>
+  <p>Estudiante de Arquitectura, 21 años, nacida en Panamá.</p>
+  <p>Me apasiona el diseño de interiores que conecta funcionalidad, estética y bienestar.</p>
+  <p>Contacto: +507 66825308 | Email: <a href="mailto:alexandradeleonr@gmail.com">alexandradeleonr@gmail.com</a></p>
 </section>
 
 <!-- PIE DE PÁGINA -->
@@ -193,11 +193,13 @@
 
 <script>
   function scrollToProject(id) {
+    // Revisa si existe la sección
     const section = document.getElementById(id);
     if(section) {
       section.scrollIntoView({ behavior: 'smooth' });
     }
   }
+
   function openAbout() {
     document.getElementById('home').style.display = 'none';
     document.getElementById('about-section').style.display = 'block';
