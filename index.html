@@ -14,9 +14,21 @@
 
 body {
   font-family: 'Lato', sans-serif;
-  background: #ffffff;
+  background: #fff;
   color: #2c3e50;
-  line-height: 1.6;
+}
+
+/* ===== BANNER ARRIBA ===== */
+.banner {
+  width: 100%;
+  max-height: 35vh;
+  overflow: hidden;
+}
+
+.banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* ===== HOME ===== */
@@ -25,24 +37,11 @@ body {
   text-align: center;
 }
 
-/* ===== BANNER ARRIBA ===== */
-.banner {
-  max-width: 900px;
-  margin: 0 auto 30px;
-}
-
-.banner img {
-  width: 100%;
-  border-radius: 18px;
-}
-
-/* LOGO */
 .logo {
   width: 130px;
-  margin: 0 auto 10px;
+  margin: 20px auto 10px;
 }
 
-/* TITULO */
 h1 {
   font-family: 'Playfair Display', serif;
   font-size: 2.6rem;
@@ -50,7 +49,7 @@ h1 {
 
 .subtitle {
   max-width: 620px;
-  margin: 10px auto 30px;
+  margin: 10px auto 40px;
   font-size: 1.15rem;
 }
 
@@ -64,8 +63,7 @@ h1 {
 
 .client-card {
   width: 240px;
-  text-decoration: none;
-  color: inherit;
+  cursor: pointer;
 }
 
 .client-card img {
@@ -83,41 +81,32 @@ h1 {
   font-size: 1rem;
 }
 
-/* ===== SECCIONES ===== */
-section.project {
-  padding: 120px 20px;
+/* ===== CONTENIDO DESPLEGABLE ===== */
+.project {
+  display: none;
+  padding: 80px 20px;
   border-top: 1px solid #eee;
+  text-align: center;
+}
+
+.project.active {
+  display: block;
 }
 
 .project h2 {
   font-family: 'Playfair Display', serif;
   font-size: 2.3rem;
-  text-align: center;
 }
 
 .project p {
   max-width: 700px;
   margin: 20px auto 0;
-  text-align: center;
   font-size: 1.15rem;
 }
 
 /* ===== PARA MI ===== */
 #para-mi {
-  padding: 120px 20px;
   background: #f7f7f7;
-  text-align: center;
-}
-
-#para-mi h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 2.2rem;
-}
-
-#para-mi p {
-  max-width: 680px;
-  margin: 20px auto 0;
-  font-size: 1.15rem;
 }
 
 /* ===== FOOTER ===== */
@@ -125,18 +114,20 @@ footer {
   padding: 40px;
   text-align: center;
   background: #f2f2f2;
+  margin-top: 80px;
 }
 </style>
 </head>
 
 <body>
 
+<!-- BANNER ARRIBA DE TODO -->
+<div class="banner">
+  <img src="banner.png" alt="Banner">
+</div>
+
 <!-- HOME -->
 <section id="home">
-
-  <div class="banner">
-    <img src="banner.png" alt="Banner">
-  </div>
 
   <img src="logo.png" alt="Maxine Arquitectos" class="logo">
 
@@ -147,59 +138,81 @@ footer {
   </p>
 
   <div class="clients-grid">
-    <a href="#camila" class="client-card">
+    <div class="client-card" onclick="openProject('camila')">
       <img src="camila-hero.png">
       <h2>Camila</h2>
       <p>Oficina Editorial</p>
-    </a>
+    </div>
 
-    <a href="#david" class="client-card">
+    <div class="client-card" onclick="openProject('david')">
       <img src="david-hero.png">
       <h2>David</h2>
       <p>Centro de Comando</p>
-    </a>
+    </div>
 
-    <a href="#layla" class="client-card">
+    <div class="client-card" onclick="openProject('layla')">
       <img src="layla-hero.png">
       <h2>Layla</h2>
       <p>Shala</p>
-    </a>
+    </div>
 
-    <a href="#para-mi" class="client-card">
+    <div class="client-card" onclick="openProject('para-mi')">
       <h2>Para mí</h2>
       <p>Sobre el estudio</p>
-    </a>
+    </div>
   </div>
 
 </section>
 
-<!-- SECCIONES -->
+<!-- CONTENIDOS -->
 <section id="camila" class="project">
   <h2>Camila</h2>
-  <p>Un espacio que acompaña el proceso creativo sin exigir decisiones constantes.</p>
+  <p>
+    Una oficina que acompaña el proceso creativo sin juzgar,
+    sin ruido visual y sin exigir decisiones constantes.
+  </p>
 </section>
 
 <section id="david" class="project">
   <h2>David</h2>
-  <p>Un centro de comando claro, estratégico y altamente funcional.</p>
+  <p>
+    Un centro de comando estratégico, claro y altamente funcional
+    para dirigir equipos y procesos.
+  </p>
 </section>
 
 <section id="layla" class="project">
   <h2>Layla</h2>
-  <p>Un shala pensado para el bienestar, la pausa y la conexión.</p>
+  <p>
+    Un shala diseñado para la calma, la respiración y el bienestar integral.
+  </p>
 </section>
 
-<section id="para-mi">
+<section id="para-mi" class="project">
   <h2>Para mí</h2>
   <p>
-    Diseño espacios que acompañan procesos personales y creativos desde la calma,
-    el orden y la intención.
+    Diseño espacios que acompañan procesos personales y creativos
+    desde la calma, el orden y la intención.
   </p>
 </section>
 
 <footer>
   Alexandra de León · Maxine Arquitectos
 </footer>
+
+<script>
+function openProject(id) {
+  document.querySelectorAll('.project').forEach(p => {
+    p.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+
+  document.getElementById(id).scrollIntoView({
+    behavior: 'smooth'
+  });
+}
+</script>
 
 </body>
 </html>
