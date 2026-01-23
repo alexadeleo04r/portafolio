@@ -14,7 +14,7 @@
   .banner-container {
     position: relative;
     width: 100%;
-    height: 40vh; /* altura proporcional */
+    height: 35vh; /* altura proporcional */
     overflow: hidden;
   }
   .home-banner {
@@ -48,19 +48,18 @@
     margin: 5px 0; /* menos espacio arriba y abajo */
   }
   .home-logo {
-    width: 100px; /* más pequeño para ocupar menos espacio */
+    width: 100px;
   }
 
   /* ===== CLIENTES ===== */
   .clients-grid {
     display: flex;
     justify-content: center;
-    flex-wrap: wrap;
-    gap: 40px;
-    padding: 20px 10px;
+    gap: 30px;
+    margin-top: 20px;
   }
   .client-card {
-    flex: 0 0 280px; /* tamaño más grande */
+    flex: 0 0 300px; /* cards más grandes */
     padding: 15px;
     border-radius: 12px;
     text-align: center;
@@ -68,7 +67,7 @@
     cursor: pointer;
     transition: transform 0.3s, box-shadow 0.3s;
   }
-  .client-card:hover { transform: scale(1.03); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+  .client-card:hover { transform: scale(1.03); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
   .client-card img {
     width: 100%;
     border-radius: 12px;
@@ -113,23 +112,49 @@
   #about-section h1 { font-family:'Playfair Display', serif; font-size: 2.8rem; color:#1f4e5f; margin-bottom: 15px; }
   #about-section p { font-size: 1.1rem; margin-bottom: 8px; }
 
+  /* ===== PROYECTOS (DESPLEGABLES) ===== */
+  .project-section {
+    display: none;
+    padding: 50px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .project-section h2 {
+    font-family:'Playfair Display', serif;
+    font-size: 2rem;
+    color:#1f4e5f;
+    margin-bottom: 10px;
+  }
+  .project-section p {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+  }
+  .project-section img {
+    width: 100%;
+    max-width: 800px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+  }
+  .back-home {
+    display: inline-block;
+    margin-bottom: 20px;
+    background: #1f4e5f;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+  }
+  .back-home:hover { background: #2a6f6b; }
+
   /* ===== PIE DE PÁGINA ===== */
   footer { text-align: center; padding: 40px 20px; border-top: 1px solid #b0c7c8; color: #34495e; font-size: 1rem; background: #f2f5f5; letter-spacing: 0.5px; }
   footer a { color: #2a6f6b; text-decoration: none; transition: color 0.3s; }
   footer a:hover { color: #1f4e5f; }
 
-  /* ===== RESPONSIVE ===== */
-  @media (max-width: 1024px){
-    .banner-text h1 { font-size: 2.5rem; }
-    .banner-text p { font-size: 1.2rem; }
-    .client-card { flex: 0 0 230px; }
-  }
-
-  @media (max-width: 768px){
-    .banner-container { height: 25vh; }
-    .banner-text h1 { font-size: 2rem; }
-    .banner-text p { font-size: 1rem; }
-    .client-card { flex: 0 0 180px; }
+  @media (max-width:768px){
+    .banner-text h1 { font-size:2rem; }
+    .banner-text p { font-size:1rem; }
+    .client-card { flex:0 0 220px; }
   }
 </style>
 </head>
@@ -157,17 +182,17 @@
 
   <!-- CLIENTES -->
   <div class="clients-grid">
-    <div class="client-card" onclick="scrollToProject('camila')">
+    <div class="client-card" onclick="openProject('camila')">
       <img src="camila-hero.png" alt="Proyecto Camila">
       <h2>Camila</h2>
       <p>Oficina Editorial</p>
     </div>
-    <div class="client-card" onclick="scrollToProject('david')">
+    <div class="client-card" onclick="openProject('david')">
       <img src="david-hero.png" alt="Proyecto David">
       <h2>David</h2>
       <p>Centro de Comando</p>
     </div>
-    <div class="client-card" onclick="scrollToProject('layla')">
+    <div class="client-card" onclick="openProject('layla')">
       <img src="layla-hero.png" alt="Proyecto Layla">
       <h2>Layla</h2>
       <p>Shala</p>
@@ -186,27 +211,57 @@
   <p>Contacto: +507 66825308 | Email: <a href="mailto:alexandradeleonr@gmail.com">alexandradeleonr@gmail.com</a></p>
 </section>
 
+<!-- PROYECTOS -->
+<section id="camila" class="project-section">
+  <a href="#" class="back-home" onclick="closeProject('camila')">Volver</a>
+  <h2>Camila</h2>
+  <p>Oficina Editorial - Concepto, moodboard y renders.</p>
+  <img src="camila-moodboard.png" alt="Moodboard Camila">
+  <img src="camila-render1.png" alt="Render Camila">
+</section>
+
+<section id="david" class="project-section">
+  <a href="#" class="back-home" onclick="closeProject('david')">Volver</a>
+  <h2>David</h2>
+  <p>Centro de Comando - Concepto, moodboard y renders.</p>
+  <img src="david-moodboard.png" alt="Moodboard David">
+  <img src="david-render1.png" alt="Render David">
+</section>
+
+<section id="layla" class="project-section">
+  <a href="#" class="back-home" onclick="closeProject('layla')">Volver</a>
+  <h2>Layla</h2>
+  <p>Shala - Concepto, moodboard y renders.</p>
+  <img src="layla-moodboard.png" alt="Moodboard Layla">
+  <img src="layla-render1.png" alt="Render Layla">
+</section>
+
 <!-- PIE DE PÁGINA -->
 <footer>
   Contacto: Alexandra de León | +507 66825308 | Email: <a href="mailto:alexandradeleonr@gmail.com">alexandradeleonr@gmail.com</a>
 </footer>
 
 <script>
-  function scrollToProject(id) {
-    // Revisa si existe la sección
-    const section = document.getElementById(id);
-    if(section) {
-      section.scrollIntoView({ behavior: 'smooth' });
-    }
-  }
-
   function openAbout() {
     document.getElementById('home').style.display = 'none';
     document.getElementById('about-section').style.display = 'block';
+    hideProjects();
   }
   function closeAbout() {
     document.getElementById('about-section').style.display = 'none';
     document.getElementById('home').style.display = 'block';
+  }
+
+  function openProject(id) {
+    document.getElementById('home').style.display = 'none';
+    document.getElementById(id).style.display = 'block';
+  }
+  function closeProject(id) {
+    document.getElementById(id).style.display = 'none';
+    document.getElementById('home').style.display = 'block';
+  }
+  function hideProjects() {
+    document.querySelectorAll('.project-section').forEach(s => s.style.display='none');
   }
 </script>
 
