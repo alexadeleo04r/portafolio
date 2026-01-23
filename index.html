@@ -10,30 +10,10 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { font-family: 'Lato', sans-serif; background: #ffffff; color: #2c3e50; line-height: 1.6; }
 
-  /* ===== HOME ===== */
-  #home { text-align: center; padding: 40px 20px; position: relative; }
-
-  /* LOGO */
-  .logo {
-    width: 140px; /* tamaño más pequeño pero visible */
-    margin: 0 auto 15px auto;
-    display: block;
-    z-index: 10;
-    position: relative;
-  }
-
-  h1 { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 20px; color: #1f4e5f; z-index: 10; position: relative; }
-
-  /* Subtítulo */
-  .subtitle { font-size: 1.5rem; color: #34495e; margin-bottom: 40px; max-width: 650px; margin-left: auto; margin-right: auto; }
-
   /* ===== BANNER ===== */
   .home-banner {
     width: 100%;
-    max-width: 1000px;
-    height: 250px;
-    margin: 0 auto 30px auto;
-    border-radius: 16px;
+    height: 33vh; /* primer tercio de pantalla */
     overflow: hidden;
     position: relative;
   }
@@ -41,20 +21,72 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0.7; /* transparencia para que el título resalte */
+    opacity: 0.7; /* para que el logo y título resalten */
+  }
+
+  /* ===== LOGO Y TEXTO SOBRE EL BANNER ===== */
+  .home-header {
+    position: absolute; /* solo logo y título flotan sobre banner */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    text-align: center;
+  }
+  .home-header .logo {
+    width: 120px;
+    margin: 0 auto 10px auto;
+    display: block;
+  }
+  .home-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: #1f4e5f;
+    margin-bottom: 10px;
+  }
+  .home-header .subtitle {
+    font-size: 1.5rem;
+    color: #34495e;
+    max-width: 650px;
+    margin: 0 auto 30px auto;
   }
 
   /* ===== CLIENTES ===== */
-  .clients-grid { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-top: 30px; }
+  .clients-grid {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: nowrap;
+    margin-top: 20px;
+    padding-bottom: 20px;
+  }
   .client-card {
-    cursor: pointer; flex: 1 1 180px; padding: 8px; border-radius: 12px;
+    flex: 0 0 180px;
+    padding: 8px;
+    border-radius: 12px;
     background: none;
     transition: transform 0.3s, box-shadow 0.3s;
+    text-align: center;
+    cursor: pointer;
   }
   .client-card:hover { transform: scale(1.03); }
-  .client-card img { width: 100%; max-width: 200px; border-radius: 12px; margin-bottom: 8px; object-fit: cover; }
-  .client-card h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 3px; }
-  .client-card p { font-weight: 500; color: #34495e; font-size: 1rem; }
+  .client-card img {
+    width: 100%;
+    max-width: 160px;
+    border-radius: 12px;
+    margin-bottom: 5px;
+    object-fit: cover;
+  }
+  .client-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 3px;
+  }
+  .client-card p {
+    font-weight: 500;
+    color: #34495e;
+    font-size: 1rem;
+  }
 
   /* ===== SOBRE MI PESTAÑA ===== */
   .about-tab {
@@ -99,14 +131,11 @@
   footer a:hover { color: #1f4e5f; }
 
   @media (max-width: 768px){
-    h1 { font-size: 2.4rem; }
-    .subtitle { font-size: 1.3rem; }
-    .project-header h2 { font-size: 2rem; }
-    .project-block h3 { font-size: 1.3rem; }
-    .clients-grid { gap: 10px; }
-    .client-card img { max-width: 160px; }
-    .project-block img { max-width: 350px; }
-    .home-banner { height: 150px; }
+    .home-banner { height: 25vh; }
+    .home-header h1 { font-size: 2.2rem; }
+    .home-header .subtitle { font-size: 1.2rem; }
+    .client-card { flex: 0 0 150px; }
+    .client-card img { max-width: 140px; }
   }
 </style>
 </head>
@@ -118,14 +147,15 @@
 <!-- HOME -->
 <section id="home">
 
-  <!-- LOGO -->
-  <img src="logo-maxine.png" alt="Maxine Arquitectos" class="logo">
-
-  <h1>Maxine Arquitectos</h1>
-
-  <!-- Banner horizontal -->
+  <!-- BANNER -->
   <div class="home-banner">
     <img src="home-banner.png" alt="Banner Maxine Arquitectos">
+    <!-- LOGO Y TEXTO SOBRE EL BANNER -->
+    <div class="home-header">
+      <img src="logo-maxine.png" alt="Maxine Arquitectos" class="logo">
+      <h1>Maxine Arquitectos</h1>
+      <p class="subtitle">Diseño de interiores. Espacios pensados desde la función, la operatividad y el bienestar.</p>
+    </div>
   </div>
 
   <!-- CLIENTES -->
@@ -146,6 +176,7 @@
       <p>Shala</p>
     </div>
   </div>
+
 </section>
 
 <!-- SOBRE MÍ (OCULTO POR DEFECTO) -->
@@ -227,12 +258,10 @@
   function scrollToProject(id) {
     document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
   }
-
   function openAbout() {
     document.getElementById('home').style.display = 'none';
     document.getElementById('about-section').style.display = 'block';
   }
-
   function closeAbout() {
     document.getElementById('about-section').style.display = 'none';
     document.getElementById('home').style.display = 'block';
