@@ -14,7 +14,7 @@ body{
   color:#2c3e50;
 }
 
-/* ===== BANNER ===== */
+/* ===== BANNER ARRIBA ===== */
 .banner{
   width:100%;
   max-height:35vh;
@@ -43,8 +43,8 @@ h1{
 }
 
 .subtitle{
-  max-width:620px;
-  margin:10px auto 40px;
+  max-width:640px;
+  margin:12px auto 40px;
   font-size:1.15rem;
 }
 
@@ -52,7 +52,7 @@ h1{
 .clients-grid{
   display:flex;
   justify-content:center;
-  gap:20px;
+  gap:22px;
   flex-wrap:wrap;
 }
 
@@ -65,6 +65,11 @@ h1{
   width:100%;
   border-radius:16px;
   margin-bottom:8px;
+}
+
+.client-card h2{
+  font-family:'Playfair Display',serif;
+  font-size:1.4rem;
 }
 
 /* ===== PROYECTOS ===== */
@@ -86,23 +91,33 @@ h1{
   font-size:2.4rem;
 }
 
+.project-header p{
+  font-size:1.1rem;
+}
+
+/* ===== BLOQUES ===== */
 .project-block{
-  max-width:800px;
+  max-width:820px;
   margin:50px auto;
   text-align:center;
 }
 
 .project-block h3{
-  font-size:1.4rem;
-  margin-bottom:12px;
+  font-size:1.45rem;
+  margin-bottom:14px;
+}
+
+.project-block p{
+  font-size:1.15rem;
+  line-height:1.7;
 }
 
 .project-block img{
   width:100%;
   max-width:720px;
   border-radius:18px;
-  display:block;
   margin:0 auto;
+  display:block;
 }
 
 /* ===== VIDEO ===== */
@@ -139,7 +154,9 @@ footer{
 <section id="home">
   <img src="logo.png" class="logo">
   <h1>Maxine Arquitectos</h1>
-  <p class="subtitle">Diseño de interiores desde la función y el bienestar.</p>
+  <p class="subtitle">
+    Diseño de interiores. Espacios que acompañan procesos creativos, operativos y emocionales.
+  </p>
 
   <div class="clients-grid">
     <div class="client-card" onclick="openProject('camila')">
@@ -176,7 +193,10 @@ footer{
 
   <div class="project-block">
     <h3>Concepto</h3>
-    <p>Silencio visual, orden flexible y calidez.</p>
+    <p>
+      Un espacio que acompaña el proceso creativo sin juzgar.  
+      Silencio visual, orden flexible y una atmósfera cálida que no exige decisiones constantes.
+    </p>
   </div>
 
   <div class="project-block">
@@ -209,11 +229,45 @@ footer{
     <p>Centro de Comando</p>
   </div>
 
-  <div class="project-block"><h3>Concepto</h3></div>
-  <div class="project-block"><h3>Plantas</h3></div>
-  <div class="project-block"><h3>Secciones</h3></div>
-  <div class="project-block"><h3>Render</h3></div>
-  <div class="project-block"><h3>Recorrido</h3></div>
+  <div class="project-block">
+    <h3>Concepto</h3>
+    <p>
+      Un espacio estratégico diseñado para la toma de decisiones,
+      con control visual, jerarquía clara y eficiencia operativa.
+    </p>
+  </div>
+
+  <div class="project-block">
+    <h3>Plantas</h3>
+    <p>
+      La planta organiza áreas de trabajo, monitoreo y reunión,
+      permitiendo una lectura inmediata del espacio.
+    </p>
+  </div>
+
+  <div class="project-block">
+    <h3>Secciones</h3>
+    <p>
+      Las secciones priorizan visuales limpias, control acústico
+      y ergonomía prolongada.
+    </p>
+  </div>
+
+  <div class="project-block">
+    <h3>Render</h3>
+    <p>
+      El render explora una estética sobria, tecnológica y contenida,
+      sin distracciones visuales.
+    </p>
+  </div>
+
+  <div class="project-block">
+    <h3>Recorrido</h3>
+    <p>
+      El recorrido es directo, lógico y sin cruces innecesarios,
+      pensado para flujos de trabajo intensivos.
+    </p>
+  </div>
 </section>
 
 <!-- LAYLA -->
@@ -223,11 +277,45 @@ footer{
     <p>Shala</p>
   </div>
 
-  <div class="project-block"><h3>Concepto</h3></div>
-  <div class="project-block"><h3>Plantas</h3></div>
-  <div class="project-block"><h3>Secciones</h3></div>
-  <div class="project-block"><h3>Render</h3></div>
-  <div class="project-block"><h3>Recorrido</h3></div>
+  <div class="project-block">
+    <h3>Concepto</h3>
+    <p>
+      Un shala diseñado para la calma, la respiración y la conexión interior,
+      donde el espacio acompaña prácticas holísticas.
+    </p>
+  </div>
+
+  <div class="project-block">
+    <h3>Plantas</h3>
+    <p>
+      La planta fluye sin rigidez, permitiendo usos flexibles
+      y una relación constante con la luz.
+    </p>
+  </div>
+
+  <div class="project-block">
+    <h3>Secciones</h3>
+    <p>
+      Las secciones trabajan alturas contenidas,
+      sensación de abrigo y proporciones humanas.
+    </p>
+  </div>
+
+  <div class="project-block">
+    <h3>Render</h3>
+    <p>
+      Materiales naturales, tonos suaves y una atmósfera serena
+      definen la experiencia espacial.
+    </p>
+  </div>
+
+  <div class="project-block">
+    <h3>Recorrido</h3>
+    <p>
+      El recorrido es pausado, sin ejes rígidos,
+      invitando a la introspección.
+    </p>
+  </div>
 </section>
 
 <!-- PARA MI -->
@@ -235,8 +323,12 @@ footer{
   <div class="project-header">
     <h2>Para mí</h2>
   </div>
+
   <div class="project-block">
-    <p>Diseño espacios que acompañan procesos creativos con calma y claridad.</p>
+    <p>
+      Diseño espacios que acompañan procesos creativos y personales.
+      Espacios que no presionan, no saturan y permiten habitar con calma.
+    </p>
   </div>
 </section>
 
