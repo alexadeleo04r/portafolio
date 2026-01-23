@@ -6,237 +6,199 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Lato', sans-serif; background: #ffffff; color: #2c3e50; line-height: 1.6; }
+/* ===== RESET ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Lato', sans-serif;
+  background: #ffffff;
+  color: #2c3e50;
+  line-height: 1.6;
+}
 
-  /* ===== BANNER ===== */
-  .banner-container {
-    position: relative;
-    width: 100%;
-    height: 35vh;
-    overflow: hidden;
-  }
-  .home-banner {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: brightness(0.7);
-  }
-  .banner-text {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    color: #fff;
-    text-align: center;
-    max-width: 90%;
-  }
-  .banner-text h1 { font-family:'Playfair Display', serif; font-size:3rem; margin-bottom:10px; }
-  .banner-text p { font-size:1.5rem; }
+/* ===== BANNER ===== */
+.banner-container {
+  position: relative;
+  width: 100%;
+  height: 32vh;
+  overflow: hidden;
+}
+.banner-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.7);
+}
+.banner-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  text-align: center;
+  padding: 0 20px;
+}
+.banner-text h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+}
+.banner-text p {
+  font-size: 1.4rem;
+  max-width: 700px;
+}
 
-  /* ===== LOGO ===== */
-  .logo-container { text-align: center; margin: 5px 0; }
-  .home-logo { width: 100px; }
+/* ===== HOME ===== */
+#home {
+  text-align: center;
+  padding: 20px 20px 60px;
+}
+.logo {
+  width: 110px;
+  margin: 10px auto 25px;
+  display: block;
+}
 
-  /* ===== CLIENTES ===== */
-  .clients-grid {
-    display: flex;
-    justify-content: center;
-    gap: 30px;
-    margin-top: 20px;
-  }
-  .client-card {
-    flex: 0 0 300px;
-    padding: 15px;
-    border-radius: 12px;
-    text-align: center;
-    background: #f7f7f7;
-    cursor: pointer;
-    transition: transform 0.3s, box-shadow 0.3s;
-  }
-  .client-card:hover { transform: scale(1.03); box-shadow:0 8px 20px rgba(0,0,0,0.15);}
-  .client-card img { width:100%; border-radius:12px; margin-bottom:8px; object-fit:cover; }
-  .client-card h2 { font-family:'Playfair Display', serif; font-size:1.6rem; margin-bottom:5px;}
-  .client-card p { font-weight:500; color:#34495e; font-size:1.1rem; }
+/* ===== CLIENTES ===== */
+.clients-grid {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+.client-card {
+  cursor: pointer;
+  width: 280px;
+  transition: transform 0.3s;
+}
+.client-card:hover { transform: scale(1.03); }
+.client-card img {
+  width: 100%;
+  border-radius: 16px;
+  margin-bottom: 10px;
+}
+.client-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+}
+.client-card p {
+  font-weight: 500;
+  color: #34495e;
+}
 
-  /* ===== SOBRE MI ===== */
-  .about-tab {
-    position: fixed; top:20px; right:20px; background:#1f4e5f; color:#fff;
-    padding:10px 15px; border-radius:8px; cursor:pointer; font-weight:600; z-index:1000; text-decoration:none;
-    transition: background 0.3s;
-  }
-  .about-tab:hover { background:#2a6f6b; }
+/* ===== PROYECTOS ===== */
+.project {
+  padding: 80px 20px;
+  background: #f9f9f9;
+}
+.project-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+.project-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+}
+.role {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.description {
+  max-width: 700px;
+  margin: auto;
+}
+.project-block {
+  margin-bottom: 40px;
+  text-align: center;
+}
+.project-block img {
+  max-width: 480px;
+  width: 100%;
+  border-radius: 16px;
+  margin-top: 20px;
+}
+.video-wrapper {
+  position: relative;
+  max-width: 600px;
+  margin: 20px auto;
+  padding-bottom: 56.25%;
+}
+.video-wrapper iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 16px;
+}
 
-  #about-section {
-    display: none; text-align:center; padding:100px 20px;
-  }
-  #about-section img { width:200px; height:200px; border-radius:50%; object-fit:cover; margin-bottom:20px; }
-  #about-section h1 { font-family:'Playfair Display', serif; font-size:2.8rem; color:#1f4e5f; margin-bottom:15px; }
-  #about-section p { font-size:1.1rem; margin-bottom:8px; }
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 40px 20px;
+  background: #f2f5f5;
+}
+footer a {
+  color: #2a6f6b;
+  text-decoration: none;
+}
 
-  /* ===== SECCIONES DE PROYECTOS ===== */
-  .project-section {
-    display: none; padding: 50px 20px; max-width: 900px; margin: 0 auto;
-  }
-  .project-section h2 { font-family:'Playfair Display', serif; font-size:2rem; color:#1f4e5f; margin-bottom:10px; }
-  .project-section h3 { font-family:'Playfair Display', serif; font-size:1.5rem; margin-top:20px; margin-bottom:10px; }
-  .project-section p { font-size:1.1rem; margin-bottom:15px; }
-  .project-section img { width:100%; max-width:800px; margin-bottom:20px; border-radius:12px; }
-  .video-wrapper { position: relative; width: 100%; padding-bottom: 56.25%; margin-bottom:20px; border-radius:12px; overflow:hidden; }
-  .video-wrapper iframe { position:absolute; top:0; left:0; width:100%; height:100%; border:0; }
-
-  .back-home {
-    display:inline-block; margin-bottom:20px; background:#1f4e5f; color:#fff; padding:8px 12px;
-    border-radius:6px; text-decoration:none;
-  }
-  .back-home:hover { background:#2a6f6b; }
-
-  footer { text-align:center; padding:40px 20px; border-top:1px solid #b0c7c8; color:#34495e; font-size:1rem; background:#f2f5f5; letter-spacing:0.5px; }
-  footer a { color:#2a6f6b; text-decoration:none; transition:color 0.3s; }
-  footer a:hover { color:#1f4e5f; }
-
-  @media (max-width:768px){
-    .banner-text h1 { font-size:2rem; }
-    .banner-text p { font-size:1rem; }
-    .client-card { flex:0 0 220px; }
-  }
-
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px){
+  .clients-grid { flex-direction: column; align-items: center; }
+  .banner-text h1 { font-size: 2.2rem; }
+  .banner-text p { font-size: 1.1rem; }
+}
 </style>
 </head>
+
 <body>
 
-<a href="#" class="about-tab" onclick="openAbout()">Sobre mí</a>
+<!-- BANNER -->
+<div class="banner-container">
+  <img src="home-banner.png" alt="Banner">
+  <div class="banner-text">
+    <h1>Maxine Arquitectos</h1>
+    <p>Diseño de interiores. Espacios pensados desde la función, la operatividad y el bienestar.</p>
+  </div>
+</div>
 
 <!-- HOME -->
 <section id="home">
-  <div class="banner-container">
-    <img src="home-banner.png" alt="Banner" class="home-banner">
-    <div class="banner-text">
-      <h1>Maxine Arquitectos</h1>
-      <p>Diseño de interiores. Espacios pensados desde la función, la operatividad y el bienestar.</p>
-    </div>
-  </div>
-
-  <div class="logo-container">
-    <img src="logo-maxine.png" alt="Logo Maxine" class="home-logo">
-  </div>
+  <img src="logo-maxine.png" alt="Maxine Arquitectos" class="logo">
 
   <div class="clients-grid">
-    <div class="client-card" onclick="openProject('camila')">
-      <img src="camila-hero.png" alt="Camila">
+    <div class="client-card" onclick="scrollToProject('camila')">
+      <img src="camila-hero.png">
       <h2>Camila</h2>
       <p>Oficina Editorial</p>
     </div>
-    <div class="client-card" onclick="openProject('david')">
-      <img src="david-hero.png" alt="David">
+    <div class="client-card" onclick="scrollToProject('david')">
+      <img src="david-hero.png">
       <h2>David</h2>
       <p>Centro de Comando</p>
     </div>
-    <div class="client-card" onclick="openProject('layla')">
-      <img src="layla-hero.png" alt="Layla">
+    <div class="client-card" onclick="scrollToProject('layla')">
+      <img src="layla-hero.png">
       <h2>Layla</h2>
       <p>Shala</p>
     </div>
   </div>
 </section>
 
-<!-- SOBRE MÍ -->
-<section id="about-section">
-  <a href="#" class="about-tab" onclick="closeAbout()" style="top:20px; left:20px; right:auto;">Inicio</a>
-  <img src="foto-personal.jpg" alt="Alexandra de León">
-  <h1>Alexandra de León</h1>
-  <p>Estudiante de Arquitectura, 21 años, nacida en Panamá.</p>
-  <p>Me apasiona el diseño de interiores que conecta funcionalidad, estética y bienestar.</p>
-  <p>Contacto: +507 66825308 | Email: <a href="mailto:alexandradeleonr@gmail.com">alexandradeleonr@gmail.com</a></p>
-</section>
-
-<!-- PROYECTOS COMPLETOS -->
-<section id="camila" class="project-section">
-  <a href="#" class="back-home" onclick="closeProject('camila')">Volver</a>
-  <h2>Camila</h2>
-  <p>Oficina Editorial</p>
-  <h3>Concepto</h3>
-  <p>Minimalismo, brutalismo contenido y concentración prolongada.</p>
-  <h3>Moodboard</h3>
-  <img src="camila-moodboard.png" alt="Moodboard Camila">
-  <h3>Render</h3>
-  <img src="camila-render1.png" alt="Render Camila">
-  <h3>Plantas</h3>
-  <img src="camila-plantas.png" alt="Plantas Camila">
-  <h3>Secciones</h3>
-  <img src="camila-secciones.png" alt="Secciones Camila">
-  <h3>Recorrido</h3>
-  <div class="video-wrapper">
-    <iframe src="https://www.youtube.com/embed/0C3csMzZ3iI" title="Recorrido Camila" allowfullscreen></iframe>
-  </div>
-</section>
-
-<section id="david" class="project-section">
-  <a href="#" class="back-home" onclick="closeProject('david')">Volver</a>
-  <h2>David</h2>
-  <p>Centro de Comando</p>
-  <h3>Concepto</h3>
-  <p>Ergonomía, control acústico y luz diseñada para cámara y cuerpo.</p>
-  <h3>Moodboard</h3>
-  <img src="david-moodboard.png" alt="Moodboard David">
-  <h3>Render</h3>
-  <img src="david-render1.png" alt="Render David">
-  <h3>Plantas</h3>
-  <img src="david-plantas.png" alt="Plantas David">
-  <h3>Secciones</h3>
-  <img src="david-secciones.png" alt="Secciones David">
-  <h3>Recorrido</h3>
-  <div class="video-wrapper">
-    <iframe src="https://www.youtube.com/embed/dvT-b7lLfbk" title="Recorrido David" allowfullscreen></iframe>
-  </div>
-</section>
-
-<section id="layla" class="project-section">
-  <a href="#" class="back-home" onclick="closeProject('layla')">Volver</a>
-  <h2>Layla</h2>
-  <p>Shala</p>
-  <h3>Concepto</h3>
-  <p>Naturaleza elevada, protección climática y materialidad honesta.</p>
-  <h3>Moodboard</h3>
-  <img src="layla-moodboard.png" alt="Moodboard Layla">
-  <h3>Render</h3>
-  <img src="layla-render1.png" alt="Render Layla">
-  <h3>Plantas</h3>
-  <img src="layla-plantas.png" alt="Plantas Layla">
-  <h3>Secciones</h3>
-  <img src="layla-secciones.png" alt="Secciones Layla">
-  <h3>Recorrido</h3>
-  <div class="video-wrapper">
-    <iframe src="https://www.youtube.com/embed/X-8q-4TUqnI" title="Recorrido Layla" allowfullscreen></iframe>
-  </div>
-</section>
+<!-- PROYECTOS (IGUAL QUE TU EJEMPLO) -->
+<section id="camila" class="project">…</section>
+<section id="david" class="project">…</section>
+<section id="layla" class="project">…</section>
 
 <footer>
-  Contacto: Alexandra de León | +507 66825308 | Email: <a href="mailto:alexandradeleonr@gmail.com">alexandradeleonr@gmail.com</a>
+  Contacto: Alexandra de León | +507 66825308 |
+  <a href="mailto:alexandradeleonr@gmail.com">alexandradeleonr@gmail.com</a>
 </footer>
 
 <script>
-  function openAbout() {
-    document.getElementById('home').style.display = 'none';
-    document.getElementById('about-section').style.display = 'block';
-    hideProjects();
-  }
-  function closeAbout() {
-    document.getElementById('about-section').style.display = 'none';
-    document.getElementById('home').style.display = 'block';
-  }
-  function openProject(id){
-    document.getElementById('home').style.display='none';
-    hideProjects();
-    document.getElementById(id).style.display='block';
-  }
-  function closeProject(id){
-    document.getElementById(id).style.display='none';
-    document.getElementById('home').style.display='block';
-  }
-  function hideProjects(){
-    document.querySelectorAll('.project-section').forEach(s => s.style.display='none');
-  }
+function scrollToProject(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+}
 </script>
 
 </body>
