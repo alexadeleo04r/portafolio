@@ -13,52 +13,60 @@
   box-sizing: border-box;
 }
 
+/* ===== BASE ===== */
 body {
   font-family: 'Lato', sans-serif;
   background: #ffffff;
   color: #2c3e50;
-  line-height: 1.6;
+  line-height: 1.5;
 }
 
-/* ===== HOME ===== */
+/* ===== HOME (LAPTOP OPTIMIZADO) ===== */
 #home {
+  min-height: 100vh;
+  padding: 32px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   text-align: center;
-  padding: 50px 20px 30px;
 }
 
 /* LOGO */
 .logo {
-  width: 140px;
-  margin: 0 auto 8px;
+  width: 130px;
+  margin: 0 auto 6px;
   display: block;
 }
 
 /* TITULO */
 h1 {
   font-family: 'Playfair Display', serif;
-  font-size: 2.8rem;
-  margin-bottom: 8px;
+  font-size: 2.6rem;
+  margin-bottom: 6px;
 }
 
 .subtitle {
-  max-width: 650px;
-  margin: 0 auto 25px;
-  font-size: 1.2rem;
+  max-width: 620px;
+  margin: 0 auto 12px;
+  font-size: 1.15rem;
 }
 
-/* ===== BANNER (1/3 DEL HOME) ===== */
+/* ===== BANNER (≈ 1/3 LAPTOP) ===== */
 .banner {
-  max-width: 900px;      /* ancho del home */
-  margin: 0 auto 30px;
+  height: 28vh;           /* 👈 clave */
+  max-height: 260px;
+  min-height: 200px;
   display: flex;
   justify-content: center;
+  align-items: center;
+  margin: 10px auto;
 }
 
 .banner img {
-  width: 33%;            /* SOLO 1/3 */
-  min-width: 260px;      /* no se achica de más */
-  max-width: 320px;      /* no se agranda */
-  height: auto;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
   border-radius: 18px;
 }
 
@@ -66,15 +74,15 @@ h1 {
 .clients-grid {
   display: flex;
   justify-content: center;
-  gap: 24px;
+  gap: 20px;
   flex-wrap: wrap;
-  margin-top: 20px;
+  margin-top: 10px;
 }
 
 .client-card {
   cursor: pointer;
-  width: 280px;
-  transition: transform 0.3s;
+  width: 240px;
+  transition: transform 0.3s ease;
 }
 
 .client-card:hover {
@@ -84,16 +92,16 @@ h1 {
 .client-card img {
   width: 100%;
   border-radius: 16px;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .client-card h2 {
   font-family: 'Playfair Display', serif;
-  font-size: 1.6rem;
+  font-size: 1.45rem;
 }
 
 .client-card p {
-  font-size: 1.05rem;
+  font-size: 1rem;
 }
 
 /* ===== PROYECTOS ===== */
@@ -139,16 +147,15 @@ h1 {
   font-size: 1.15rem;
 }
 
-/* IMÁGENES GRANDES */
 .project-block img {
   width: 100%;
   max-width: 720px;
-  display: block;
   margin: 0 auto;
+  display: block;
   border-radius: 18px;
 }
 
-/* ===== VIDEO CENTRADO ===== */
+/* ===== VIDEO ===== */
 .video-wrapper {
   position: relative;
   width: 100%;
@@ -176,20 +183,29 @@ footer {
 /* ===== RESPONSIVE ===== */
 @media (max-width: 768px) {
   h1 { font-size: 2.2rem; }
-  .banner img { width: 70%; }
+
+  .banner {
+    height: 24vh;
+  }
+
+  .client-card {
+    width: 100%;
+    max-width: 300px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<!-- HOME -->
 <section id="home">
-  <img src="logo.png" alt="Maxine Arquitectos" class="logo">
-  <h1>Maxine Arquitectos</h1>
-  <p class="subtitle">
-    Diseño de interiores. Espacios pensados desde la función, la operatividad y el bienestar.
-  </p>
+  <div>
+    <img src="logo.png" alt="Maxine Arquitectos" class="logo">
+    <h1>Maxine Arquitectos</h1>
+    <p class="subtitle">
+      Diseño de interiores. Espacios pensados desde la función, la operatividad y el bienestar.
+    </p>
+  </div>
 
   <div class="banner">
     <img src="banner.png" alt="Banner">
@@ -216,7 +232,6 @@ footer {
   </div>
 </section>
 
-<!-- PROYECTO CAMILA -->
 <section id="camila" class="project">
   <div class="project-header">
     <h2>Camila</h2>
