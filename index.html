@@ -15,49 +15,55 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    max-width: 1200px;
+    max-width: 1300px;
     margin: 40px auto 20px auto;
     padding: 0 20px;
+    gap: 20px;
   }
   .home-logo {
     width: 150px;
+    flex-shrink: 0;
   }
   .home-title-subtitle {
     flex: 1;
     margin-left: 20px;
+    min-width: 0; /* evita que el texto se corte */
   }
   .home-title-subtitle h1 {
     font-family: 'Playfair Display', serif;
     font-size: 3rem;
     color: #1f4e5f;
     margin-bottom: 10px;
+    word-wrap: break-word;
   }
   .home-title-subtitle .subtitle {
     font-size: 1.5rem;
     color: #34495e;
+    word-wrap: break-word;
   }
 
   /* ===== BANNER ===== */
   .home-banner {
-    width: 50%;
-    height: 200px;
+    width: 55%;  /* más ancho para que quepa el texto */
+    height: 220px;
     object-fit: cover;
     border-radius: 12px;
     opacity: 0.8;
+    flex-shrink: 0;
   }
 
   /* ===== CLIENTES ===== */
   .clients-grid {
     display: flex;
     justify-content: center;
-    gap: 25px;
+    gap: 30px;
     flex-wrap: nowrap;
     margin-top: 30px;
     padding-bottom: 30px;
   }
   .client-card {
-    flex: 0 0 220px;
-    padding: 12px;
+    flex: 0 0 250px;  /* más grande */
+    padding: 15px;
     border-radius: 12px;
     background: none;
     transition: transform 0.3s, box-shadow 0.3s;
@@ -67,20 +73,20 @@
   .client-card:hover { transform: scale(1.03); }
   .client-card img {
     width: 100%;
-    max-width: 200px;
+    max-width: 230px; /* más grande */
     border-radius: 12px;
     margin-bottom: 8px;
     object-fit: cover;
   }
   .client-card h2 {
     font-family: 'Playfair Display', serif;
-    font-size: 1.6rem;
+    font-size: 1.7rem;
     margin-bottom: 5px;
   }
   .client-card p {
     font-weight: 500;
     color: #34495e;
-    font-size: 1.1rem;
+    font-size: 1.2rem;
   }
 
   /* ===== SOBRE MI PESTAÑA ===== */
@@ -134,8 +140,8 @@
   @media (max-width: 768px){
     .home-title-subtitle h1 { font-size: 2.2rem; }
     .home-title-subtitle .subtitle { font-size: 1.2rem; }
-    .client-card { flex: 0 0 180px; }
-    .client-card img { max-width: 180px; }
+    .client-card { flex: 0 0 200px; }
+    .client-card img { max-width: 200px; }
     .home-banner { width: 90%; height: 150px; }
     .home-header-container { margin: 20px auto; }
   }
