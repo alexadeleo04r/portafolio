@@ -16,40 +16,30 @@ body {
   font-family: 'Lato', sans-serif;
   background: #ffffff;
   color: #2c3e50;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 /* ===== HOME ===== */
 #home {
-  min-height: 100vh;
-  padding: 40px 20px 30px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
+  padding: 40px 20px;
   text-align: center;
 }
 
-/* ===== BANNER ===== */
+/* ===== BANNER ARRIBA ===== */
 .banner {
-  height: 28vh;
-  max-height: 260px;
-  min-height: 200px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  max-width: 900px;
+  margin: 0 auto 30px;
 }
 
 .banner img {
-  height: 100%;
-  width: auto;
-  max-width: 100%;
+  width: 100%;
   border-radius: 18px;
 }
 
 /* LOGO */
 .logo {
   width: 130px;
-  margin: 0 auto;
+  margin: 0 auto 10px;
 }
 
 /* TITULO */
@@ -60,7 +50,7 @@ h1 {
 
 .subtitle {
   max-width: 620px;
-  margin: 0 auto;
+  margin: 10px auto 30px;
   font-size: 1.15rem;
 }
 
@@ -81,12 +71,12 @@ h1 {
 .client-card img {
   width: 100%;
   border-radius: 16px;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .client-card h2 {
   font-family: 'Playfair Display', serif;
-  font-size: 1.45rem;
+  font-size: 1.4rem;
 }
 
 .client-card p {
@@ -94,51 +84,47 @@ h1 {
 }
 
 /* ===== SECCIONES ===== */
-.project {
-  padding: 110px 20px;
-  background: #f9f9f9;
+section.project {
+  padding: 120px 20px;
+  border-top: 1px solid #eee;
 }
 
-.project-header {
-  text-align: center;
-  max-width: 720px;
-  margin: 0 auto;
-}
-
-.project-header h2 {
+.project h2 {
   font-family: 'Playfair Display', serif;
-  font-size: 2.4rem;
+  font-size: 2.3rem;
+  text-align: center;
 }
 
-.project-header p {
-  margin-top: 12px;
+.project p {
+  max-width: 700px;
+  margin: 20px auto 0;
+  text-align: center;
   font-size: 1.15rem;
 }
 
 /* ===== PARA MI ===== */
 #para-mi {
-  padding: 110px 20px;
+  padding: 120px 20px;
+  background: #f7f7f7;
   text-align: center;
 }
 
 #para-mi h2 {
   font-family: 'Playfair Display', serif;
   font-size: 2.2rem;
-  margin-bottom: 20px;
 }
 
 #para-mi p {
   max-width: 680px;
-  margin: 0 auto;
+  margin: 20px auto 0;
   font-size: 1.15rem;
 }
 
 /* ===== FOOTER ===== */
 footer {
+  padding: 40px;
   text-align: center;
-  padding: 40px 20px;
   background: #f2f2f2;
-  font-size: 0.95rem;
 }
 </style>
 </head>
@@ -187,36 +173,27 @@ footer {
 
 </section>
 
-<!-- CAMILA -->
+<!-- SECCIONES -->
 <section id="camila" class="project">
-  <div class="project-header">
-    <h2>Camila</h2>
-    <p>Un espacio que acompaña el proceso creativo sin exigir decisiones constantes.</p>
-  </div>
+  <h2>Camila</h2>
+  <p>Un espacio que acompaña el proceso creativo sin exigir decisiones constantes.</p>
 </section>
 
-<!-- DAVID -->
 <section id="david" class="project">
-  <div class="project-header">
-    <h2>David</h2>
-    <p>Un centro de comando claro, estratégico y altamente funcional.</p>
-  </div>
+  <h2>David</h2>
+  <p>Un centro de comando claro, estratégico y altamente funcional.</p>
 </section>
 
-<!-- LAYLA -->
 <section id="layla" class="project">
-  <div class="project-header">
-    <h2>Layla</h2>
-    <p>Un shala pensado para el bienestar, la pausa y la conexión.</p>
-  </div>
+  <h2>Layla</h2>
+  <p>Un shala pensado para el bienestar, la pausa y la conexión.</p>
 </section>
 
-<!-- PARA MI -->
 <section id="para-mi">
   <h2>Para mí</h2>
   <p>
-    La arquitectura interior es una herramienta para acompañar procesos.
-    Diseño espacios que no exigen, que sostienen y que permiten habitar con calma.
+    Diseño espacios que acompañan procesos personales y creativos desde la calma,
+    el orden y la intención.
   </p>
 </section>
 
