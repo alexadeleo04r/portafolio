@@ -19,29 +19,13 @@ body {
   line-height: 1.5;
 }
 
-/* ===== NAV ===== */
-nav {
-  position: fixed;
-  top: 20px;
-  right: 30px;
-  z-index: 10;
-}
-
-nav a {
-  margin-left: 20px;
-  text-decoration: none;
-  color: #2c3e50;
-  font-weight: 600;
-  font-size: 0.95rem;
-}
-
 /* ===== HOME ===== */
 #home {
   min-height: 100vh;
   padding: 40px 20px 30px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
   text-align: center;
 }
 
@@ -90,17 +74,14 @@ h1 {
 
 .client-card {
   width: 240px;
-  cursor: pointer;
-  transition: transform 0.25s ease;
-}
-
-.client-card:hover {
-  transform: scale(1.03);
+  text-decoration: none;
+  color: inherit;
 }
 
 .client-card img {
   width: 100%;
   border-radius: 16px;
+  margin-bottom: 6px;
 }
 
 .client-card h2 {
@@ -114,7 +95,7 @@ h1 {
 
 /* ===== SECCIONES ===== */
 .project {
-  padding: 100px 20px;
+  padding: 110px 20px;
   background: #f9f9f9;
 }
 
@@ -130,40 +111,23 @@ h1 {
 }
 
 .project-header p {
+  margin-top: 12px;
   font-size: 1.15rem;
-  margin-top: 10px;
 }
 
-/* ===== VIDEO ===== */
-.video-wrapper {
-  position: relative;
-  width: 100%;
-  max-width: 720px;
-  margin: 50px auto 0;
-  padding-bottom: 56.25%;
-}
-
-.video-wrapper iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
-/* ===== SOBRE MI ===== */
-#sobre-mi {
-  padding: 100px 20px;
+/* ===== PARA MI ===== */
+#para-mi {
+  padding: 110px 20px;
   text-align: center;
 }
 
-#sobre-mi h2 {
+#para-mi h2 {
   font-family: 'Playfair Display', serif;
   font-size: 2.2rem;
   margin-bottom: 20px;
 }
 
-#sobre-mi p {
+#para-mi p {
   max-width: 680px;
   margin: 0 auto;
   font-size: 1.15rem;
@@ -181,11 +145,7 @@ footer {
 
 <body>
 
-<nav>
-  <a href="#home">Inicio</a>
-  <a href="#sobre-mi">Sobre mí</a>
-</nav>
-
+<!-- HOME -->
 <section id="home">
 
   <div class="banner">
@@ -195,43 +155,47 @@ footer {
   <img src="logo.png" alt="Maxine Arquitectos" class="logo">
 
   <h1>Maxine Arquitectos</h1>
+
   <p class="subtitle">
     Diseño de interiores. Espacios pensados desde la función, la operatividad y el bienestar.
   </p>
 
   <div class="clients-grid">
-    <div class="client-card" onclick="scrollToSection('camila')">
+    <a href="#camila" class="client-card">
       <img src="camila-hero.png">
       <h2>Camila</h2>
       <p>Oficina Editorial</p>
-    </div>
+    </a>
 
-    <div class="client-card" onclick="scrollToSection('david')">
+    <a href="#david" class="client-card">
       <img src="david-hero.png">
       <h2>David</h2>
       <p>Centro de Comando</p>
-    </div>
+    </a>
 
-    <div class="client-card" onclick="scrollToSection('layla')">
+    <a href="#layla" class="client-card">
       <img src="layla-hero.png">
       <h2>Layla</h2>
       <p>Shala</p>
-    </div>
+    </a>
+
+    <a href="#para-mi" class="client-card">
+      <h2>Para mí</h2>
+      <p>Sobre el estudio</p>
+    </a>
   </div>
 
 </section>
 
+<!-- CAMILA -->
 <section id="camila" class="project">
   <div class="project-header">
     <h2>Camila</h2>
     <p>Un espacio que acompaña el proceso creativo sin exigir decisiones constantes.</p>
   </div>
-
-  <div class="video-wrapper">
-    <iframe src="https://www.youtube.com/embed/0C3csMzZ3iI" allowfullscreen></iframe>
-  </div>
 </section>
 
+<!-- DAVID -->
 <section id="david" class="project">
   <div class="project-header">
     <h2>David</h2>
@@ -239,6 +203,7 @@ footer {
   </div>
 </section>
 
+<!-- LAYLA -->
 <section id="layla" class="project">
   <div class="project-header">
     <h2>Layla</h2>
@@ -246,23 +211,18 @@ footer {
   </div>
 </section>
 
-<section id="sobre-mi">
-  <h2>Sobre mí</h2>
+<!-- PARA MI -->
+<section id="para-mi">
+  <h2>Para mí</h2>
   <p>
-    Soy Alexandra de León, arquitecta enfocada en crear espacios que acompañan
-    procesos creativos y personales desde la calma, el orden y la intención.
+    La arquitectura interior es una herramienta para acompañar procesos.
+    Diseño espacios que no exigen, que sostienen y que permiten habitar con calma.
   </p>
 </section>
 
 <footer>
   Alexandra de León · Maxine Arquitectos
 </footer>
-
-<script>
-function scrollToSection(id) {
-  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
-}
-</script>
 
 </body>
 </html>
