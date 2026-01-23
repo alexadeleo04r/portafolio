@@ -14,7 +14,7 @@
   .banner-container {
     position: relative;
     width: 100%;
-    height: 300px;
+    height: 35vh; /* altura proporcional al viewport */
     overflow: hidden;
   }
   .home-banner {
@@ -22,6 +22,7 @@
     height: 100%;
     object-fit: cover;
     filter: brightness(0.7);
+    display: block;
   }
   .banner-text {
     position: absolute;
@@ -44,10 +45,10 @@
   /* ===== LOGO DEBAJO DEL BANNER ===== */
   .logo-container {
     text-align: center;
-    margin: 20px 0;
+    margin: 10px 0;
   }
   .home-logo {
-    width: 160px;
+    width: 120px;
   }
 
   /* ===== CLIENTES ===== */
@@ -59,7 +60,7 @@
     margin-top: 30px;
   }
   .client-card {
-    flex: 0 0 300px; /* más grande */
+    flex: 0 0 300px;
     padding: 15px;
     border-radius: 12px;
     text-align: center;
@@ -113,6 +114,7 @@
   footer a { color: #2a6f6b; text-decoration: none; transition: color 0.3s; }
   footer a:hover { color: #1f4e5f; }
 
+  /* ===== RESPONSIVE ===== */
   @media (max-width: 1024px){
     .banner-text h1 { font-size: 2.5rem; }
     .banner-text p { font-size: 1.2rem; }
@@ -121,6 +123,7 @@
   }
 
   @media (max-width: 768px){
+    .banner-container { height: 25vh; }
     .banner-text h1 { font-size: 2rem; }
     .banner-text p { font-size: 1rem; }
     .client-card { flex: 0 0 200px; }
@@ -190,7 +193,10 @@
 
 <script>
   function scrollToProject(id) {
-    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    const section = document.getElementById(id);
+    if(section) {
+      section.scrollIntoView({ behavior: 'smooth' });
+    }
   }
   function openAbout() {
     document.getElementById('home').style.display = 'none';
