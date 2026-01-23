@@ -13,7 +13,19 @@
   /* ===== HOME ===== */
   #home { text-align: center; padding: 40px 20px; position: relative; }
 
-  h1 { font-family: 'Playfair Display', serif; font-size: 2.8rem; margin-bottom: 20px; color: #1f4e5f; z-index: 10; position: relative; }
+  /* LOGO */
+  .logo {
+    width: 140px; /* tamaño más pequeño pero visible */
+    margin: 0 auto 15px auto;
+    display: block;
+    z-index: 10;
+    position: relative;
+  }
+
+  h1 { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 20px; color: #1f4e5f; z-index: 10; position: relative; }
+
+  /* Subtítulo */
+  .subtitle { font-size: 1.5rem; color: #34495e; margin-bottom: 40px; max-width: 650px; margin-left: auto; margin-right: auto; }
 
   /* ===== BANNER ===== */
   .home-banner {
@@ -41,8 +53,8 @@
   }
   .client-card:hover { transform: scale(1.03); }
   .client-card img { width: 100%; max-width: 200px; border-radius: 12px; margin-bottom: 8px; object-fit: cover; }
-  .client-card h2 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 3px; }
-  .client-card p { font-weight: 500; color: #34495e; font-size: 0.9rem; }
+  .client-card h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 3px; }
+  .client-card p { font-weight: 500; color: #34495e; font-size: 1rem; }
 
   /* ===== SOBRE MI PESTAÑA ===== */
   .about-tab {
@@ -61,12 +73,17 @@
   }
   .about-tab:hover { background: #2a6f6b; }
 
+  /* ===== SOBRE MI ===== */
+  #about-section img { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; margin-bottom: 20px; }
+  #about-section h1 { font-family:'Playfair Display', serif; font-size: 2.8rem; color:#1f4e5f; margin-bottom: 15px; }
+  #about-section p { font-size: 1.1rem; margin-bottom: 8px; }
+
   /* ===== PROYECTOS ===== */
   .project { padding: 80px 20px; background: #ffffff; position: relative; }
   .project-header { margin-bottom: 50px; text-align: center; }
-  .project-header h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; margin-bottom: 5px; }
-  .role { color: #34495e; margin-bottom: 12px; font-weight: 600; }
-  .description { font-size: 1rem; color: #34495e; max-width: 700px; margin: 0 auto; }
+  .project-header h2 { font-family: 'Playfair Display', serif; font-size: 2.4rem; margin-bottom: 5px; }
+  .role { color: #34495e; margin-bottom: 12px; font-weight: 600; font-size: 1.1rem; }
+  .description { font-size: 1.1rem; color: #34495e; max-width: 700px; margin: 0 auto; }
 
   .project-block { margin-bottom: 40px; padding: 0; }
   .project-block img { display: block; margin: 20px auto; width: auto; max-width: 480px; height: auto; border-radius: 16px; box-shadow: 0 6px 15px rgba(44, 62, 80,0.1); transition: transform 0.3s, box-shadow 0.3s; object-fit: cover; }
@@ -77,13 +94,14 @@
   .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
 
   /* ===== PIE DE PÁGINA ===== */
-  footer { text-align: center; padding: 40px 20px; border-top: 1px solid #b0c7c8; color: #34495e; font-size: 0.95rem; background: #f2f5f5; letter-spacing: 0.5px; }
+  footer { text-align: center; padding: 40px 20px; border-top: 1px solid #b0c7c8; color: #34495e; font-size: 1rem; background: #f2f5f5; letter-spacing: 0.5px; }
   footer a { color: #2a6f6b; text-decoration: none; transition: color 0.3s; }
   footer a:hover { color: #1f4e5f; }
 
   @media (max-width: 768px){
-    h1 { font-size: 2.2rem; }
-    .project-header h2 { font-size: 1.8rem; }
+    h1 { font-size: 2.4rem; }
+    .subtitle { font-size: 1.3rem; }
+    .project-header h2 { font-size: 2rem; }
     .project-block h3 { font-size: 1.3rem; }
     .clients-grid { gap: 10px; }
     .client-card img { max-width: 160px; }
@@ -100,6 +118,9 @@
 <!-- HOME -->
 <section id="home">
 
+  <!-- LOGO -->
+  <img src="logo-maxine.png" alt="Maxine Arquitectos" class="logo">
+
   <h1>Maxine Arquitectos</h1>
 
   <!-- Banner horizontal -->
@@ -107,6 +128,7 @@
     <img src="home-banner.png" alt="Banner Maxine Arquitectos">
   </div>
 
+  <!-- CLIENTES -->
   <div class="clients-grid">
     <div class="client-card" onclick="scrollToProject('camila')">
       <img src="camila-hero.png" alt="Proyecto Camila">
@@ -130,8 +152,8 @@
 <section id="about-section" style="display:none;">
   <a href="#" class="about-tab" onclick="closeAbout()" style="top:20px; left:20px; right:auto;">Inicio</a>
   <div style="max-width:700px; margin:100px auto; text-align:center; padding:0 20px;">
-    <img src="foto-personal.jpg" alt="Alexandra de León" style="width:200px; height:200px; border-radius:50%; margin-bottom:20px; object-fit:cover;">
-    <h1 style="font-family:'Playfair Display', serif; font-size:2.5rem; color:#1f4e5f; margin-bottom:15px;">Alexandra de León</h1>
+    <img src="foto-personal.jpg" alt="Alexandra de León">
+    <h1>Alexandra de León</h1>
     <p>Hola, soy estudiante de Arquitectura de 21 años, nacida en Panamá.</p>
     <p>Me apasiona el diseño de interiores que conecta funcionalidad, estética y bienestar.</p>
     <p>Contacto: +507 66825308 | Email: <a href="mailto:alexandradeleonr@gmail.com">alexandradeleonr@gmail.com</a></p>
