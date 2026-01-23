@@ -6,136 +6,140 @@
 <title>Maxine Arquitectos · Portfolio</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Lato',sans-serif;
+  background:#fff;
+  color:#2c3e50;
 }
 
-body {
-  font-family: 'Lato', sans-serif;
-  background: #fff;
-  color: #2c3e50;
+/* ===== BANNER ===== */
+.banner{
+  width:100%;
+  max-height:35vh;
+  overflow:hidden;
 }
-
-/* ===== BANNER ARRIBA ===== */
-.banner {
-  width: 100%;
-  max-height: 35vh;
-  overflow: hidden;
-}
-
-.banner img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.banner img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
 }
 
 /* ===== HOME ===== */
-#home {
-  padding: 40px 20px;
-  text-align: center;
+#home{
+  padding:40px 20px;
+  text-align:center;
 }
 
-.logo {
-  width: 130px;
-  margin: 20px auto 10px;
+.logo{
+  width:130px;
+  margin:20px auto 10px;
 }
 
-h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: 2.6rem;
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:2.6rem;
 }
 
-.subtitle {
-  max-width: 620px;
-  margin: 10px auto 40px;
-  font-size: 1.15rem;
+.subtitle{
+  max-width:620px;
+  margin:10px auto 40px;
+  font-size:1.15rem;
 }
 
 /* ===== CLIENTES ===== */
-.clients-grid {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  flex-wrap: wrap;
+.clients-grid{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
 }
 
-.client-card {
-  width: 240px;
-  cursor: pointer;
+.client-card{
+  width:240px;
+  cursor:pointer;
 }
 
-.client-card img {
-  width: 100%;
-  border-radius: 16px;
-  margin-bottom: 8px;
+.client-card img{
+  width:100%;
+  border-radius:16px;
+  margin-bottom:8px;
 }
 
-.client-card h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.4rem;
+/* ===== PROYECTOS ===== */
+.project{
+  display:none;
+  padding:90px 20px;
+  border-top:1px solid #eee;
 }
 
-.client-card p {
-  font-size: 1rem;
+.project.active{display:block}
+
+.project-header{
+  text-align:center;
+  margin-bottom:50px;
 }
 
-/* ===== CONTENIDO DESPLEGABLE ===== */
-.project {
-  display: none;
-  padding: 80px 20px;
-  border-top: 1px solid #eee;
-  text-align: center;
+.project-header h2{
+  font-family:'Playfair Display',serif;
+  font-size:2.4rem;
 }
 
-.project.active {
-  display: block;
+.project-block{
+  max-width:800px;
+  margin:50px auto;
+  text-align:center;
 }
 
-.project h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 2.3rem;
+.project-block h3{
+  font-size:1.4rem;
+  margin-bottom:12px;
 }
 
-.project p {
-  max-width: 700px;
-  margin: 20px auto 0;
-  font-size: 1.15rem;
+.project-block img{
+  width:100%;
+  max-width:720px;
+  border-radius:18px;
+  display:block;
+  margin:0 auto;
 }
 
-/* ===== PARA MI ===== */
-#para-mi {
-  background: #f7f7f7;
+/* ===== VIDEO ===== */
+.video-wrapper{
+  position:relative;
+  padding-bottom:56.25%;
+  height:0;
+}
+.video-wrapper iframe{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  border:0;
 }
 
 /* ===== FOOTER ===== */
-footer {
-  padding: 40px;
-  text-align: center;
-  background: #f2f2f2;
-  margin-top: 80px;
+footer{
+  padding:40px;
+  text-align:center;
+  background:#f2f2f2;
 }
 </style>
 </head>
 
 <body>
 
-<!-- BANNER ARRIBA DE TODO -->
+<!-- BANNER -->
 <div class="banner">
-  <img src="banner.png" alt="Banner">
+  <img src="banner.png">
 </div>
 
 <!-- HOME -->
 <section id="home">
-
-  <img src="logo.png" alt="Maxine Arquitectos" class="logo">
-
+  <img src="logo.png" class="logo">
   <h1>Maxine Arquitectos</h1>
-
-  <p class="subtitle">
-    Diseño de interiores. Espacios pensados desde la función, la operatividad y el bienestar.
-  </p>
+  <p class="subtitle">Diseño de interiores desde la función y el bienestar.</p>
 
   <div class="clients-grid">
     <div class="client-card" onclick="openProject('camila')">
@@ -161,39 +165,79 @@ footer {
       <p>Sobre el estudio</p>
     </div>
   </div>
-
 </section>
 
-<!-- CONTENIDOS -->
+<!-- CAMILA -->
 <section id="camila" class="project">
-  <h2>Camila</h2>
-  <p>
-    Una oficina que acompaña el proceso creativo sin juzgar,
-    sin ruido visual y sin exigir decisiones constantes.
-  </p>
+  <div class="project-header">
+    <h2>Camila</h2>
+    <p>Oficina Editorial</p>
+  </div>
+
+  <div class="project-block">
+    <h3>Concepto</h3>
+    <p>Silencio visual, orden flexible y calidez.</p>
+  </div>
+
+  <div class="project-block">
+    <h3>Moodboard</h3>
+    <img src="camila-moodboard.png">
+  </div>
+
+  <div class="project-block">
+    <h3>Plantas</h3>
+    <img src="camila-plantas.png">
+  </div>
+
+  <div class="project-block">
+    <h3>Secciones</h3>
+    <img src="camila-secciones.png">
+  </div>
+
+  <div class="project-block">
+    <h3>Recorrido</h3>
+    <div class="video-wrapper">
+      <iframe src="https://www.youtube.com/embed/0C3csMzZ3iI" allowfullscreen></iframe>
+    </div>
+  </div>
 </section>
 
+<!-- DAVID -->
 <section id="david" class="project">
-  <h2>David</h2>
-  <p>
-    Un centro de comando estratégico, claro y altamente funcional
-    para dirigir equipos y procesos.
-  </p>
+  <div class="project-header">
+    <h2>David</h2>
+    <p>Centro de Comando</p>
+  </div>
+
+  <div class="project-block"><h3>Concepto</h3></div>
+  <div class="project-block"><h3>Plantas</h3></div>
+  <div class="project-block"><h3>Secciones</h3></div>
+  <div class="project-block"><h3>Render</h3></div>
+  <div class="project-block"><h3>Recorrido</h3></div>
 </section>
 
+<!-- LAYLA -->
 <section id="layla" class="project">
-  <h2>Layla</h2>
-  <p>
-    Un shala diseñado para la calma, la respiración y el bienestar integral.
-  </p>
+  <div class="project-header">
+    <h2>Layla</h2>
+    <p>Shala</p>
+  </div>
+
+  <div class="project-block"><h3>Concepto</h3></div>
+  <div class="project-block"><h3>Plantas</h3></div>
+  <div class="project-block"><h3>Secciones</h3></div>
+  <div class="project-block"><h3>Render</h3></div>
+  <div class="project-block"><h3>Recorrido</h3></div>
 </section>
 
+<!-- PARA MI -->
 <section id="para-mi" class="project">
-  <h2>Para mí</h2>
-  <p>
-    Diseño espacios que acompañan procesos personales y creativos
-    desde la calma, el orden y la intención.
-  </p>
+  <div class="project-header">
+    <h2>Para mí</h2>
+  </div>
+  <div class="project-block">
+    <p>Diseño espacios que acompañan procesos creativos con calma y claridad.</p>
+  </div>
 </section>
 
 <footer>
@@ -201,16 +245,10 @@ footer {
 </footer>
 
 <script>
-function openProject(id) {
-  document.querySelectorAll('.project').forEach(p => {
-    p.classList.remove('active');
-  });
-
+function openProject(id){
+  document.querySelectorAll('.project').forEach(p=>p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
-
-  document.getElementById(id).scrollIntoView({
-    behavior: 'smooth'
-  });
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
 }
 </script>
 
